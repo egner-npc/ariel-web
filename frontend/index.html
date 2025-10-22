@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi CRUD Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-graduation-cap"></i> Manajemen Data Mahasiswa</h1>
+            <p>Sistem pengelolaan data mahasiswa terintegrasi</p>
+        </header>
+
+        <!-- Notifikasi Toast -->
+        <div id="toast" class="toast"></div>
+
+        <!-- Form Input -->
+        <div class="card">
+            <h2 id="form-title">Tambah Data Mahasiswa</h2>
+            <form id="mahasiswa-form">
+                <input type="hidden" id="mahasiswa-id">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" required>
+                    <span class="error-message" id="nama-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="nim">NIM</label>
+                    <input type="text" id="nim" name="nim" required>
+                    <span class="error-message" id="nim-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="jurusan">Jurusan</label>
+                    <input type="text" id="jurusan" name="jurusan" required>
+                    <span class="error-message" id="jurusan-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="prodi">Program Studi</label>
+                    <input type="text" id="prodi" name="prodi" required>
+                    <span class="error-message" id="prodi-error"></span>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Tambah Data
+                    </button>
+                    <button type="button" id="cancel-btn" class="btn btn-secondary" style="display: none;">
+                        <i class="fas fa-times"></i> Batal
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Pencarian dan Filter -->
+        <div class="card">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Cari mahasiswa...">
+                </div>
+                <button id="reset-search" class="btn btn-outline">
+                    <i class="fas fa-refresh"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabel Data -->
+        <div class="card">
+            <div class="table-header">
+                <h2>Daftar Mahasiswa</h2>
+                <div class="table-info" id="table-info">
+                    Menampilkan 0 dari 0 data
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="mahasiswa-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>NIM</th>
+                            <th>Jurusan</th>
+                            <th>Program Studi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mahasiswa-tbody">
+                        <!-- Data akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Pagination akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus data mahasiswa ini?</p>
+                <p id="delete-details"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-delete" class="btn btn-danger">Hapus</button>
+                <button id="cancel-delete" class="btn btn-secondary">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

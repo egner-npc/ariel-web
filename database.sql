@@ -1,0 +1,67 @@
+-- Buat database
+CREATE DATABASE IF NOT EXISTS db_mahasiswa;
+USE db_mahasiswa;
+
+-- Buat tabel mahasiswa
+CREATE TABLE IF NOT EXISTS mahasiswa (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    nim VARCHAR(20) UNIQUE NOT NULL,
+    jurusan VARCHAR(100) NOT NULL,
+    prodi VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Insert 50 data contoh
+INSERT INTO mahasiswa (nama, nim, jurusan, prodi) VALUES
+('Ahmad Fauzi', '202201001', 'Teknik Informatika', 'S1 Teknik Informatika'),
+('Budi Santoso', '202201002', 'Teknik Informatika', 'S1 Teknik Informatika'),
+('Citra Dewi', '202201003', 'Sistem Informasi', 'S1 Sistem Informasi'),
+('Dian Pratama', '202201004', 'Sistem Informasi', 'S1 Sistem Informasi'),
+('Eko Wijaya', '202201005', 'Teknik Elektro', 'S1 Teknik Elektro'),
+('Fitriani', '202201006', 'Teknik Elektro', 'S1 Teknik Elektro'),
+('Gunawan', '202201007', 'Manajemen', 'S1 Manajemen'),
+('Hana Sari', '202201008', 'Manajemen', 'S1 Manajemen'),
+('Irfan Maulana', '202201009', 'Akuntansi', 'S1 Akuntansi'),
+('Jihan Putri', '202201010', 'Akuntansi', 'S1 Akuntansi'),
+('Kurniawan', '202201011', 'Teknik Sipil', 'S1 Teknik Sipil'),
+('Lestari', '202201012', 'Teknik Sipil', 'S1 Teknik Sipil'),
+('Mulyadi', '202201013', 'Arsitektur', 'S1 Arsitektur'),
+('Nadia', '202201014', 'Arsitektur', 'S1 Arsitektur'),
+('Oscar', '202201015', 'Psikologi', 'S1 Psikologi'),
+('Putri Ayu', '202201016', 'Psikologi', 'S1 Psikologi'),
+('Rizki', '202201017', 'Hukum', 'S1 Hukum'),
+('Sari', '202201018', 'Hukum', 'S1 Hukum'),
+('Tono', '202201019', 'Kedokteran', 'S1 Kedokteran'),
+('Umi', '202201020', 'Kedokteran', 'S1 Kedokteran'),
+('Vina', '202201021', 'Farmasi', 'S1 Farmasi'),
+('Wahyu', '202201022', 'Farmasi', 'S1 Farmasi'),
+('Xavier', '202201023', 'Teknik Kimia', 'S1 Teknik Kimia'),
+('Yuni', '202201024', 'Teknik Kimia', 'S1 Teknik Kimia'),
+('Zainal', '202201025', 'Teknik Mesin', 'S1 Teknik Mesin'),
+('Aisyah', '202201026', 'Teknik Mesin', 'S1 Teknik Mesin'),
+('Bagus', '202201027', 'Teknik Industri', 'S1 Teknik Industri'),
+('Cindy', '202201028', 'Teknik Industri', 'S1 Teknik Industri'),
+('Dodi', '202201029', 'Ilmu Komputer', 'S1 Ilmu Komputer'),
+('Eva', '202201030', 'Ilmu Komputer', 'S1 Ilmu Komputer'),
+('Fajar', '202201031', 'Matematika', 'S1 Matematika'),
+('Gita', '202201032', 'Matematika', 'S1 Matematika'),
+('Hendra', '202201033', 'Fisika', 'S1 Fisika'),
+('Indah', '202201034', 'Fisika', 'S1 Fisika'),
+('Joko', '202201035', 'Kimia', 'S1 Kimia'),
+('Kartika', '202201036', 'Kimia', 'S1 Kimia'),
+('Lukman', '202201037', 'Biologi', 'S1 Biologi'),
+('Maya', '202201038', 'Biologi', 'S1 Biologi'),
+('Nugroho', '202201039', 'Sastra Inggris', 'S1 Sastra Inggris'),
+('Olivia', '202201040', 'Sastra Inggris', 'S1 Sastra Inggris'),
+('Pratama', '202201041', 'Sastra Indonesia', 'S1 Sastra Indonesia'),
+('Queen', '202201042', 'Sastra Indonesia', 'S1 Sastra Indonesia'),
+('Rudi', '202201043', 'Sejarah', 'S1 Sejarah'),
+('Siska', '202201044', 'Sejarah', 'S1 Sejarah'),
+('Taufik', '202201045', 'Sosiologi', 'S1 Sosiologi'),
+('Ucok', '202201046', 'Sosiologi', 'S1 Sosiologi'),
+('Vito', '202201047', 'Antropologi', 'S1 Antropologi'),
+('Wulan', '202201048', 'Antropologi', 'S1 Antropologi'),
+('Yoga', '202201049', 'Ilmu Politik', 'S1 Ilmu Politik'),
+('Zara', '202201050', 'Ilmu Politik', 'S1 Ilmu Politik');
